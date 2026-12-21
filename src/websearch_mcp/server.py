@@ -46,8 +46,14 @@ def _err(rid, code, message, data=None):
     return {"jsonrpc": "2.0", "id": rid, "error": e}
 
 
-def _one_line(text):
-    return " ".join(text.split())
+SNIPPET_CHARS = 500
+
+
+def _one_line(text, limit=None):
+    text = " ".join(text.split())
+    if limit and len(text) > limit:
+        text = text[:limit].rstrip() + "..."
+    return text
 
 
 def _text(text, is_error=False):
@@ -69,7 +75,7 @@ class Server:
                     return _text("query is required", True)
                 n = max(1, min(int(args.get("max_results", 5)), 10))
                 used, rows = search(query, n, self.env, self.http, only=args.get("provider"))
-                lines = [f"{i}. {_one_line(r['title'])}\n   {r['url']}\n   {_one_line(r['snippet'])}".rstrip()
+                lines = [f"{i}. {_one_line(r['title'])}\n   {r['url']}\n   {_one_line(r['snippet'], SNIPPET_CHARS)}".rstrip()
                          for i, r in enumerate(rows, 1)]
                 return _text("\n\n".join(lines) + f"\n\n(via {used})")
             if name == "web_fetch":

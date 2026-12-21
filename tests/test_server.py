@@ -84,6 +84,14 @@ class ToolTests(unittest.TestCase):
         text = self.call("web_search", {"query": "x"}, srv(lambda m, u, h, b=None: msg))["result"]["content"][0]["text"]
         self.assertIn("1. a b\n   https://a\n   c d", text)
 
+    def test_long_snippets_are_capped(self):
+        msg = {"results": [{"title": "T", "url": "https://a", "content": "word " * 400}]}
+        text = self.call("web_search", {"query": "x"}, srv(lambda m, u, h, b=None: msg))["result"]["content"][0]["text"]
+        snippet = text.split("\n   ")[2].split("\n")[0]
+        self.assertLessEqual(len(snippet), 503)
+        self.assertGreater(len(snippet), 480)
+        self.assertTrue(snippet.endswith("..."))
+
     def test_search_failure_is_tool_error_not_protocol_error(self):
         def boom(m, u, h, b=None):
             raise RuntimeError("down")
