@@ -1,0 +1,15 @@
+[project]
+name = "websearch-mcp"
+version = "0.1.0"
+description = "Tiny stdio MCP server: web search with provider fallback (Brave, Tavily, Exa, Serper, Ollama) and URL fetch. Uses the OS trust store via truststore; otherwise standard library only."
+requires-python = ">=3.11"
+dependencies = [
+    "truststore>=0.10.5",
+]
+
+[project.scripts]
+websearch-mcp = "websearch_mcp.server:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
