@@ -9,6 +9,7 @@ import os
 import sys
 
 from .fetch import fetch
+from .keyfile import load_keys
 from .providers import PROVIDERS, SearchError, http_json, search
 
 NAME, VERSION = "websearch-mcp", "0.1.0"
@@ -146,7 +147,7 @@ class Server:
 
 
 def main():
-    Server().serve()
+    Server(env=load_keys(os.environ)).serve()
 
 
 if __name__ == "__main__":

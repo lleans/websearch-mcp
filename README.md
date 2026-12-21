@@ -89,6 +89,10 @@ Measured on macOS (arm64) with the tool's Python 3.12.12, using `ps -o rss=` on 
 
 These are single measurements on one machine, not a benchmark.
 
+## Key file (no secrets in MCP configs)
+
+If a provider variable is missing from the environment, the server reads it from `~/.config/websearch-mcp/keys.env` (override the path with `WEBSEARCH_KEYS_FILE`). Format: `KEY=VALUE` per line; `#` comments and blank lines are ignored; only the variables in the table above are read. Real environment variables always win. Keep the file private (`chmod 600`). This lets one key-free entry (`{"command": "websearch-mcp"}`) work in every MCP client.
+
 ## Limitations
 
 - **Verified live (Dec 2026, macOS):** `web_search` against Brave, Tavily, Exa and Serper, the default fallback chain, and the Firecrawl scrape route of `web_fetch`. Direct `web_fetch` of `https://example.com` also works on a fresh install.
