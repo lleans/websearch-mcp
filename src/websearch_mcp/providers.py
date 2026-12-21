@@ -4,7 +4,9 @@ Result shape everywhere: {"title": str, "url": str, "snippet": str}.
 Keys only ever travel in request headers, so error text built from
 exceptions cannot leak them.
 """
+import html
 import json
+import re
 import ssl
 import urllib.error
 import urllib.parse
