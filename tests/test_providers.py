@@ -44,6 +44,12 @@ class ParserTests(unittest.TestCase):
         self.assertIn("q=q", call[1])
         self.assertEqual(call[2]["X-Subscription-Token"], "k")
 
+    def test_brave_html_in_snippet_is_stripped(self):
+        rows, _ = self.run_one("brave", "BRAVE_API_KEY", {"web": {"results": [
+            {"title": "A &amp; B", "url": "https://a", "description": "use <strong>urllib</strong> &lt;now&gt;"}]}})
+        self.assertEqual(rows[0]["title"], "A & B")
+        self.assertEqual(rows[0]["snippet"], "use urllib <now>")
+
     def test_tavily(self):
         rows, call = self.run_one("tavily", "TAVILY_API_KEY", {"results": [
             {"title": "T", "url": "https://a", "content": "C"}]})

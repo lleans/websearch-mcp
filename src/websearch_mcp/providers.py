@@ -50,8 +50,13 @@ def describe(exc: Exception) -> str:
     return f"{type(exc).__name__}: {exc}"
 
 
+def _plain(text):
+    """Strip HTML tags (Brave wraps matches in <strong>) and decode entities."""
+    return html.unescape(re.sub(r"<[^>]+>", "", text or ""))
+
+
 def _row(title, url, snippet):
-    return {"title": title or "", "url": url or "", "snippet": snippet or ""}
+    return {"title": _plain(title), "url": url or "", "snippet": _plain(snippet)}
 
 
 # ---- request builders: (query, n, key) -> (method, url, headers, body) ----
